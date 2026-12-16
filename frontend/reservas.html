@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de reservas | Visita Seúl</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,900;1,900&family=Noto+Sans+KR:wght@500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/panel.css">
+    <link rel="icon" type="image/png" href="img/seulLogo.png">
+</head>
+
+<body>
+
+    <header>
+        <a class="brand" href="index.html">Visita <em>Seúl</em> <span lang="ko" class="ko-mini">관리</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Sitio público</a></li>
+                <li><a href="#lista">Reservas</a></li>
+                <li><a href="#formulario" class="cta">Nueva reserva</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="formulario">
+            <p class="eyebrow"><span lang="ko">관리</span> · Administración</p>
+            <h2 id="titulo-form">Nueva reserva</h2>
+            <form id="form-panel">
+                <input type="hidden" id="id_reserva" name="id_reserva">
+                <div class="campos">
+                    <p>
+                        <label for="nombre_cliente">Nombre completo</label>
+                        <input type="text" id="nombre_cliente" name="nombre_cliente" required minlength="3"
+                            maxlength="60">
+                    </p>
+                    <p>
+                        <label for="email">Correo</label>
+                        <input type="email" id="email" name="email" required maxlength="120">
+                    </p>
+                    <p>
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" required pattern="[0-9+ ]{7,15}"
+                            title="Solo números, espacios o +, entre 7 y 15 caracteres">
+                    </p>
+                    <p>
+                        <label for="paquete">Paquete</label>
+                        <select id="paquete" name="paquete" required>
+                            <option value="" selected disabled>Selecciona</option>
+                            <option value="Esencial Seúl">Esencial Seúl</option>
+                            <option value="Seúl Completo">Seúl Completo</option>
+                            <option value="Cultura y Descanso">Cultura y Descanso</option>
+                        </select>
+                    </p>
+                    <p>
+                        <label for="fecha_viaje">Fecha de viaje</label>
+                        <input type="date" id="fecha_viaje" name="fecha_viaje" required>
+                    </p>
+                    <p>
+                        <label for="num_viajeros">Viajeros</label>
+                        <input type="number" id="num_viajeros" name="num_viajeros" min="1" max="12" value="1"
+                            required>
+                    </p>
+                    <p>
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado" required>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="confirmada">Confirmada</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </p>
+                    <p class="ancho">
+                        <label for="comentarios">Comentarios (opcional)</label>
+                        <textarea id="comentarios" name="comentarios" rows="3" maxlength="500"></textarea>
+                    </p>
+                </div>
+                <div id="mensaje-panel" class="mensaje" role="alert" hidden></div>
+                <div class="acciones">
+                    <button type="submit" id="btn-guardar">Guardar reserva</button>
+                    <button type="button" id="btn-cancelar" class="secundario" hidden>
+                        Cancelar edición</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="lista">
+            <p class="eyebrow"><span lang="ko">예약 목록</span> · Listado</p>
+            <h2>Reservas registradas</h2>
+            <form id="form-buscar" class="buscar">
+                <label for="buscar-id">Buscar por número</label>
+                <input type="number" id="buscar-id" min="1" required placeholder="Ej. 3">
+                <button type="submit">Buscar</button>
+                <button type="button" id="btn-todas" class="secundario">Ver todas</button>
+            </form>
+            <p id="estado-lista" class="estado-lista">Cargando…</p>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Cliente</th>
+                            <th>Contacto</th>
+                            <th>Paquete</th>
+                            <th>Fecha</th>
+                            <th>Viajeros</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p class="brand">Visita <em>Seúl</em></p>
+        <p>Panel interno de administración de reservas</p>
+        <p><a href="index.html">Volver al sitio público</a></p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/panel.js"></script>
+
+</body>
+
+</html>
