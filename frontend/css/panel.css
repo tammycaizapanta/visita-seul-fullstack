@@ -1,0 +1,68 @@
+/* ===== Panel de administración de reservas (Mario) ===== */
+
+/* styles.css da display a los botones; esto respeta el atributo hidden */
+[hidden] { display: none !important; }
+
+.campos { display: grid; grid-template-columns: 1fr; gap: 0 20px; }
+.campos p { margin: 0; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.acciones button { width: auto; margin: 0; }
+
+button.secundario { background: transparent; border-color: #0047a0; color: #0047a0; }
+button.secundario:hover { background: #0047a0; border-color: #0047a0; color: white; }
+button.peligro { background: #cd2e3a; border-color: #cd2e3a; }
+
+.buscar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin: 12px 0; }
+.buscar label { width: 100%; margin: 0; }
+.buscar input { width: 140px; margin: 0; }
+.buscar button { width: auto; margin: 0; padding: 10px 16px; }
+
+.estado-lista { font-weight: 700; color: #0b1f4b; }
+
+.tabla-contenedor { overflow-x: auto; border: 2px solid #14161c; border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th {
+    white-space: nowrap;
+    background: #0b1f4b;
+    color: white;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+th, td { padding: 10px 12px; border-bottom: 1px solid #d9d4c8; vertical-align: middle; }
+td:nth-child(5) { white-space: nowrap; }
+tbody tr:nth-child(even) { background: #f5f2ec; }
+tbody tr:hover { background: #e9eefb; }
+
+button.mini {
+    width: auto;
+    margin: 2px 4px 2px 0;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    border-width: 2px;
+}
+
+.estado {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.estado.pendiente { background: #fff4d6; color: #8a5a00; }
+.estado.confirmada { background: #e7f4ec; color: #1f7a4d; }
+.estado.cancelada { background: #fdecee; color: #a81f2b; }
+
+@media (min-width: 700px) {
+    .campos { grid-template-columns: 1fr 1fr; }
+    .campos .ancho { grid-column: 1 / 3; }
+}
+
+@media (min-width: 1000px) {
+    .campos { grid-template-columns: repeat(4, 1fr); }
+    .campos .ancho { grid-column: 1 / 5; }
+}
