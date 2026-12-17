@@ -1,3 +1,4 @@
+# docker-compose.yml
 services:
   db:
     image: postgres:16-alpine
@@ -16,6 +17,22 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  api:
+    build: ./backend
+    container_name: visita-seul-api
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: visita_seul
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
 
   web:
     image: nginx:alpine
