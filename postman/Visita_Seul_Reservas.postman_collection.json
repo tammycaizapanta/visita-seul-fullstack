@@ -1,0 +1,775 @@
+{
+  "info": {
+    "_postman_id": "66c59a6d-a524-4d9b-bcbd-437c49599c02",
+    "name": "Visita Seúl · API de Reservas",
+    "description": "Pruebas de los endpoints CRUD de /api/reservas, con casos correctos y de error. Ejecutar en orden con el Collection Runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60693984",
+    "_collection_link": "https://go.postman.co/collection/60693984-66c59a6d-a524-4d9b-bcbd-437c49599c02?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. POST · Registrar",
+      "item": [
+        {
+          "name": "Crear reserva válida (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"Devuelve la reserva con id y estado pendiente\", function () {",
+                  "    const r = pm.response.json();",
+                  "    pm.expect(r.id_reserva).to.be.a(\"number\");",
+                  "    pm.expect(r.estado).to.eql(\"pendiente\");",
+                  "    pm.collectionVariables.set(\"idCreado\", r.id_reserva);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_cliente\": \"Laura Quiroz\",\n  \"email\": \"laura.quiroz@ejemplo.com\",\n  \"telefono\": \"0991234567\",\n  \"paquete\": \"Seúl Completo\",\n  \"fecha_viaje\": \"{{fechaFutura}}\",\n  \"num_viajeros\": 2,\n  \"comentarios\": \"Reserva creada desde Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Campos vacíos (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"Reporta los 6 campos obligatorios\", function () {",
+                  "    pm.expect(pm.response.json().errores.length).to.be.at.least(6);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Correo inválido (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"Incluye la lista de errores\", function () {",
+                  "    const datos = pm.response.json();",
+                  "    pm.expect(datos.errores).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_cliente\": \"Laura Quiroz\",\n  \"email\": \"laura.ejemplo.com\",\n  \"telefono\": \"0991234567\",\n  \"paquete\": \"Seúl Completo\",\n  \"fecha_viaje\": \"{{fechaFutura}}\",\n  \"num_viajeros\": 2,\n  \"comentarios\": \"Reserva creada desde Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fecha de viaje pasada (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"Incluye la lista de errores\", function () {",
+                  "    const datos = pm.response.json();",
+                  "    pm.expect(datos.errores).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_cliente\": \"Laura Quiroz\",\n  \"email\": \"laura.quiroz@ejemplo.com\",\n  \"telefono\": \"0991234567\",\n  \"paquete\": \"Seúl Completo\",\n  \"fecha_viaje\": \"2020-01-15\",\n  \"num_viajeros\": 2,\n  \"comentarios\": \"Reserva creada desde Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Viajeros fuera de rango (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"Incluye la lista de errores\", function () {",
+                  "    const datos = pm.response.json();",
+                  "    pm.expect(datos.errores).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_cliente\": \"Laura Quiroz\",\n  \"email\": \"laura.quiroz@ejemplo.com\",\n  \"telefono\": \"0991234567\",\n  \"paquete\": \"Seúl Completo\",\n  \"fecha_viaje\": \"{{fechaFutura}}\",\n  \"num_viajeros\": 20,\n  \"comentarios\": \"Reserva creada desde Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Paquete inexistente (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"Incluye la lista de errores\", function () {",
+                  "    const datos = pm.response.json();",
+                  "    pm.expect(datos.errores).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_cliente\": \"Laura Quiroz\",\n  \"email\": \"laura.quiroz@ejemplo.com\",\n  \"telefono\": \"0991234567\",\n  \"paquete\": \"Tour a la Luna\",\n  \"fecha_viaje\": \"{{fechaFutura}}\",\n  \"num_viajeros\": 2,\n  \"comentarios\": \"Reserva creada desde Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "JSON mal formado (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"nombre_cliente\": \"Laura\", }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. GET · Consultar",
+      "item": [
+        {
+          "name": "Listar todas las reservas (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"Devuelve un arreglo con reservas\", function () {",
+                  "    pm.expect(pm.response.json()).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener reserva por id (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"Es la reserva creada\", function () {",
+                  "    pm.expect(pm.response.json().id_reserva).to.eql(Number(pm.collectionVariables.get(\"idCreado\")));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{idCreado}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{idCreado}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Id inexistente (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Id no numérico (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"Incluye la lista de errores\", function () {",
+                  "    const datos = pm.response.json();",
+                  "    pm.expect(datos.errores).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. PUT · Actualizar",
+      "item": [
+        {
+          "name": "Confirmar la reserva (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"El estado cambió a confirmada\", function () {",
+                  "    const r = pm.response.json();",
+                  "    pm.expect(r.estado).to.eql(\"confirmada\");",
+                  "    pm.expect(r.num_viajeros).to.eql(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_cliente\": \"Laura Quiroz\",\n  \"email\": \"laura.quiroz@ejemplo.com\",\n  \"telefono\": \"0991234567\",\n  \"paquete\": \"Seúl Completo\",\n  \"fecha_viaje\": \"{{fechaFutura}}\",\n  \"num_viajeros\": 3,\n  \"comentarios\": \"Reserva creada desde Postman\",\n  \"estado\": \"confirmada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{idCreado}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{idCreado}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Id inexistente (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_cliente\": \"Laura Quiroz\",\n  \"email\": \"laura.quiroz@ejemplo.com\",\n  \"telefono\": \"0991234567\",\n  \"paquete\": \"Seúl Completo\",\n  \"fecha_viaje\": \"{{fechaFutura}}\",\n  \"num_viajeros\": 2,\n  \"comentarios\": \"Reserva creada desde Postman\",\n  \"estado\": \"confirmada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/99999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Estado inválido (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"Incluye la lista de errores\", function () {",
+                  "    const datos = pm.response.json();",
+                  "    pm.expect(datos.errores).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_cliente\": \"Laura Quiroz\",\n  \"email\": \"laura.quiroz@ejemplo.com\",\n  \"telefono\": \"0991234567\",\n  \"paquete\": \"Seúl Completo\",\n  \"fecha_viaje\": \"{{fechaFutura}}\",\n  \"num_viajeros\": 2,\n  \"comentarios\": \"Reserva creada desde Postman\",\n  \"estado\": \"pagada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{idCreado}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{idCreado}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. DELETE · Eliminar",
+      "item": [
+        {
+          "name": "Eliminar la reserva (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "pm.test(\"Confirma la eliminación\", function () {",
+                  "    pm.expect(pm.response.json().mensaje).to.include(\"eliminada\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{idCreado}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{idCreado}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar otra vez (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Código de estado 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"La respuesta es JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{idCreado}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{idCreado}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Calcula una fecha futura (hoy + 60 días) en formato AAAA-MM-DD",
+          "const fecha = new Date();",
+          "fecha.setDate(fecha.getDate() + 60);",
+          "pm.collectionVariables.set(\"fechaFutura\", fecha.toISOString().slice(0, 10));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/reservas"
+    },
+    {
+      "key": "idCreado",
+      "value": ""
+    },
+    {
+      "key": "fechaFutura",
+      "value": ""
+    }
+  ]
+}
