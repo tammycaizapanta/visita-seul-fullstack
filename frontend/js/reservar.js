@@ -34,14 +34,14 @@ formulario.addEventListener("submit", async function(evento) {
     // Evitar que la página se recargue
     evento.preventDefault();
 
-    // Obtener los datos del formulario
+// Obtener los datos del formulario
     const datosReserva = {
-        nombre: document.getElementById("nombre").value.trim(),
+        nombre_cliente: document.getElementById("nombre").value.trim(),
         email: document.getElementById("email").value.trim(),
         telefono: document.getElementById("telefono").value.trim(),
         paquete: document.getElementById("paquete").value,
-        fecha: document.getElementById("fecha").value,
-        viajeros: Number(document.getElementById("viajeros").value),
+        fecha_viaje: document.getElementById("fecha").value,
+        num_viajeros: Number(document.getElementById("viajeros").value),
         comentarios: document.getElementById("comentarios").value.trim()
     };
 
@@ -77,7 +77,7 @@ formulario.addEventListener("submit", async function(evento) {
         const resultado = await crearReserva(datosReserva);
 
         // Obtener identificador de la reserva
-        const idReserva = resultado.id;
+        const idReserva = resultado.id_reserva;
 
         if (idReserva == null) {
             throw new Error(

@@ -17,9 +17,9 @@ function validarReserva(datos) {
     const errores = [];
 
     // Validar nombre
-    if (!datos.nombre ||
-        datos.nombre.trim().length < 3 ||
-        datos.nombre.trim().length > 60) {
+    if (!datos.nombre_cliente ||
+        datos.nombre_cliente.trim().length < 3 ||
+        datos.nombre_cliente.trim().length > 60) {
 
         errores.push(
             "El nombre debe tener entre 3 y 60 caracteres."
@@ -52,7 +52,7 @@ function validarReserva(datos) {
     }
 
     // Validar fecha de viaje
-    const fechaViaje = datos.fecha;
+    const fechaViaje = datos.fecha_viaje;
     const hoy = new Date();
 
     const anio = hoy.getFullYear();
@@ -68,7 +68,7 @@ function validarReserva(datos) {
     }
 
     // Validar número de viajeros
-    const viajeros = Number(datos.viajeros);
+    const viajeros = Number(datos.num_viajeros);
 
     if (!Number.isInteger(viajeros) ||
         viajeros < 1 ||
@@ -91,4 +91,4 @@ function validarReserva(datos) {
         valido: errores.length === 0,
         errores: errores
     };
-}
+} 
