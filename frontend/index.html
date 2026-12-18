@@ -283,7 +283,7 @@
                     Lunes a viernes, 09:00 a 18:00
                 </address>
             </div>
-            <form action="gracias.html" method="get">
+            <form id="form-reserva">
                 <p>
                     <label for="nombre">Nombre completo</label>
                     <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="60"
@@ -301,34 +301,61 @@
                         placeholder="+593 99 123 4567">
                 </p>
                 <p>
-                    <label for="destino">Destino de interés</label>
-                    <select id="destino" name="destino" required>
-                        <option value="" selected disabled>Selecciona un destino</option>
-                        <option>Palacio Gyeongbokgung</option>
-                        <option>Torre N Seoul y Namsan</option>
-                        <option>Aldea Hanok de Bukchon</option>
-                        <option>Dongdaemun Design Plaza</option>
-                        <option>Varios destinos</option>
+                    <label for="paquete">Paquete turístico</label>
+
+                    <select id="paquete" name="paquete" required>
+                        <option value="" selected disabled>
+                            Selecciona un paquete
+                        </option>
+
+                        <option value="Esencial Seúl">
+                            Esencial Seúl
+                        </option>
+
+                        <option value="Seúl Completo">
+                            Seúl Completo
+                        </option>
+
+                        <option value="Cultura y Descanso">
+                            Cultura y Descanso
+                        </option>
                     </select>
                 </p>
                 <p>
                     <label for="viajeros">Viajeros</label>
                     <input type="number" id="viajeros" name="viajeros" min="1" max="12" value="1" required>
                 </p>
+                
                 <p>
-                    <label for="fecha">Fecha aproximada de viaje</label>
-                    <input type="date" id="fecha" name="fecha">
+                    <label for="fecha">Fecha de viaje</label>
+
+                    <input
+                        type="date"
+                        id="fecha"
+                        name="fecha"
+                        required
+                    >
                 </p>
+                
                 <p>
-                    <label for="mensaje">Mensaje</label>
-                    <textarea id="mensaje" name="mensaje" rows="5" minlength="10" maxlength="500" required
-                        placeholder="Cuéntanos qué te gustaría hacer, presupuesto, intereses…"></textarea>
+                    <label for="comentarios">Comentarios adicionales (opcional)</label>
+
+                    <textarea
+                        id="comentarios"
+                        name="comentarios"
+                        rows="5"
+                        maxlength="500"
+                        placeholder="Escribe alguna solicitud especial para tu viaje..."
+                    ></textarea>
                 </p>
                 <p>
                     <input type="checkbox" id="acepto" name="acepto" required>
                     <label for="acepto" class="opcion">Acepto que me contacten para responder mi consulta.</label>
                 </p>
-                <button type="submit">Enviar consulta</button>
+                <button type="submit" id="btn-reservar">
+                    Confirmar reserva
+                </button>
+                <div id="mensaje-reserva" role="status" aria-live="polite"></div>
             </form>
         </section>
 
@@ -353,6 +380,9 @@
         </p>
         
     </footer>
+    <script src="js/api.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/reservar.js"></script>
 
 </body>
 

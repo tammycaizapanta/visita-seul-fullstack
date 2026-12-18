@@ -14,10 +14,29 @@
     <main class="gracias">
         <img src="img/hero.jpg" alt="Ilustración de Seúl" width="547" height="365">
         <p class="hangul" lang="ko" aria-hidden="true">감사합니다</p>
-        <h1>¡Gracias por tu consulta!</h1>
-        <p>Hemos recibido tus datos y te responderemos pronto.</p>
+        <h1>¡GRACIAS POR TU RESERVA!</h1>
+        <p>Tu reserva ha sido registrada correctamente. Guarda tu número de reserva para futuras consultas.</p>
+        <p id="numero-reserva" aria-live="polite"></p>
         <p><a class="btn" href="index.html">Volver al inicio</a></p>
     </main>
+    <script>
+        // Obtener los parámetros de la dirección URL
+        const parametros = new URLSearchParams(window.location.search);
+
+        // Obtener el identificador de la reserva
+        const idReserva = parametros.get("id");
+
+        // Buscar el elemento donde mostraremos el número
+        const numeroReserva = document.getElementById("numero-reserva");
+
+        // Mostrar el identificador si es válido
+        if (idReserva && /^[1-9]\d*$/.test(idReserva)) {
+            numeroReserva.textContent = `Número de reserva: ${idReserva}`;
+        } else {
+            numeroReserva.textContent =
+                "No se proporcionó un número de reserva.";
+        }
+    </script>
 </body>
 
 </html>
